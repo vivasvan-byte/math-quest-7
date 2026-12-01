@@ -1,0 +1,67 @@
+{
+  "name": "math-quest-7",
+  "version": "1.0.0",
+  "description": "MATH QUEST 7 - Offline interactive Grade 7 mathematics learning desktop application",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.js",
+    "pack": "electron-builder --dir",
+    "build:win": "electron-builder --win",
+    "build:win:installer": "electron-builder --win nsis",
+    "build:win:portable": "electron-builder --win portable"
+  },
+  "keywords": [
+    "education",
+    "mathematics",
+    "grade-7",
+    "offline",
+    "electron"
+  ],
+  "author": "MATH QUEST 7",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.mathquest7.desktop",
+    "productName": "MATH QUEST 7",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "artifactName": "MATH-QUEST-7-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "MATH-QUEST-7-Portable.${ext}"
+    }
+  }
+}

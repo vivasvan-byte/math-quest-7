@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build & Release Artifacts
+dist/
+build/
+out/
+*.exe
+*.blockmap
+*.yml
+!package-lock.json
+
+# Logs & Cache
+npm-debug.log*
+.cache/
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Credentials & Personal / Local Environment Data
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+credentials*
+secrets*
+*.local
